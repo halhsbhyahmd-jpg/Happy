@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 ملك - كارت نسخ الرابط 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* قلوب متحركة في الخلفية */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart-bg::before,
+        .heart-bg::after {
+            content: "❤️";
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.2;
+            animation: floatHeart 8s infinite ease-in-out;
+        }
+
+        .heart-bg::before {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart-bg::after {
+            top: 70%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+            50% { transform: translateY(-30px) rotate(10deg); opacity: 0.5; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 40px;
+            padding: 45px 35px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.8s ease-out;
+            border: 2px solid #ff6b8b;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 40px 60px rgba(255, 107, 139, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        h1 .heart-emoji {
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .king-name {
+            background: linear-gradient(135deg, #ff6b8b, #ff9a9e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: 52px;
+            display: inline-block;
+            text-shadow: 0 0 20px rgba(255,107,139,0.3);
+        }
+
+        .love-message {
+            color: #ff6b8b;
+            margin: 15px 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #fff0f3;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        .sub {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .link-container {
+            background: #fff0f3;
+            border-radius: 60px;
+            padding: 5px 5px 5px 20px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            align-items: center;
+            border: 2px solid #ff9a9e;
+            transition: all 0.3s;
+        }
+
+        .link-container:focus-within {
+            border-color: #ff6b8b;
+            box-shadow: 0 0 0 4px rgba(255,107,139,0.2);
+        }
+
+        #linkInput {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 14px 0;
+            font-size: 14px;
+            outline: none;
+            color: #333;
+            font-family: monospace;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #ff6b8b, #ff9a9e);
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(255,107,139,0.5);
+            background: linear-gradient(135deg, #ff5a7c, #ff8899);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
+        .toast {
+            background: linear-gradient(135deg, #ff6b8b, #ff9a9e);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: bold;
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .generate-btn {
+            background: white;
+            border: 2px solid #ff9a9e;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            color: #ff6b8b;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .generate-btn:hover {
+            background: #fff0f3;
+            border-color: #ff6b8b;
+            transform: scale(1.02);
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #ff9a9e;
+            font-weight: bold;
+        }
+
+        .sparkle {
+            font-size: 20px;
+            animation: sparkle 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.5; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="heart-bg"></div>
+
+<div class="card">
+    <h1>
+        <span class="sparkle">✨</span>
+        <span class="heart-emoji">💖</span>
+        <span class="king-name">ملك</span>
+        <span class="heart-emoji">💖</span>
+        <span class="sparkle">✨</span>
+    </h1>
+    <div class="love-message">🤍 أنا بحبك يا ملك 🤍</div>
+    <div class="sub">اضغط على الزر عشان تنسخ الرابط بكل سهولة</div>
+
+    <div class="link-container">
+        <input type="text" id="linkInput" readonly value="https://meloveking.com/forever-❤️">
+        <button class="copy-btn" id="copyBtn">
+            📋 نسخ الرابط
+        </button>
+    </div>
+
+    <button class="generate-btn" id="generateBtn">
+        🔄 إنشاء رابط جديد 💕
+    </button>
+    <footer>💗 لكل حرف في اسمك قصة حب 💗</footer>
+</div>
+
+<div id="toast" class="toast">
+    <span>✅</span> تم نسخ الرابط يا ملك! <span>💕</span>
+</div>
+
+<script>
+    const linkInput = document.getElementById('linkInput');
+    const copyBtn = document.getElementById('copyBtn');
+    const generateBtn = document.getElementById('generateBtn');
+    const toast = document.getElementById('toast');
+
+    function showToast() {
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2000);
+    }
+
+    copyBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(linkInput.value);
+            showToast();
+        } catch (err) {
+            alert('حصل خطأ، لكن أنت جميلة زي ما أنتي 🥰');
+        }
+    });
+
+    generateBtn.addEventListener('click', () => {
+        const randomNum = Math.floor(Math.random() * 10000);
+        const loveMessages = ['love', 'heart', 'forever', 'sweet', 'king'];
+        const randomWord = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+        linkInput.value = `https://meloveking.com/${randomWord}-${randomNum}-❤️`;
+        showToast();
+    });
+</script>
+
+</body>
+</html>
